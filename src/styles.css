@@ -1,0 +1,11 @@
+/* Global minimal styles for demo */
+html,body,#root{height:100%; margin: 0; padding: 0; width: 100%;}
+body{font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0,}
+
+/* Ensure content doesn't overlap the nav demo */
+main{padding-top:4rem}
+
+body {
+    background-color: black;
+}
+

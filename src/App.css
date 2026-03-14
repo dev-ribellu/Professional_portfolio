@@ -1,0 +1,154 @@
+:root { --header-height: 72px; --partners-height: 160px; }
+
+.app-root { position: relative; min-height: 100vh; overflow-x: hidden; }
+
+/* DotGrid en background */
+.dotgrid { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: transparent;
+  
+}
+
+.app-root, .site-main {
+  overflow: visible; /* éviter overflow: hidden/auto sur les ancêtres */
+  transform: none;   /* éviter transform sur les ancêtres */
+}
+
+/* Main layout */
+.site-main { position: relative; z-index: 10; display: flex; flex-direction: column; }
+
+/* Hero qui prend quasi tout l'écran */
+.hero {
+  min-height: calc(100vh - var(--header-height) - var(--partners-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.hero-card {
+  width: min(1100px, 92%);
+  background: rgba(0, 0, 0, 0.733);
+  color: #fff;
+  padding: 48px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+/* Sections de contenu */
+.content { padding: 24px; }
+
+/* LogoLoop / partners */
+.partners {
+  height: var(--partners-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: transparent;
+}
+.partners-inner { width: 100%; max-width: 1200px; }
+
+/* Responsive */
+@media (max-width: 720px) {
+  :root { --header-height: 64px; --partners-height: 140px; }
+  .hero-card { padding: 28px; }
+}
+
+
+
+/* Hero card animations */
+.hero-card {
+  text-align: center;
+  background: transparent; /* Fond transparent */
+  color: #b9b9b9;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+  font-size: 30px;
+  /*padding-top: vh;*/
+  height: 100vh;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-perspective: 1000;
+  -webkit-transform: translate3d(0, 0, 0);
+}
+
+.hero-card div {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.hero-card div:first-of-type {
+  animation: showup 7s infinite;
+  margin-right: 10px;
+}
+
+.hero-card div:last-of-type {
+  width: 0px;
+  animation: reveal 7s infinite;
+}
+
+.hero-card div:last-of-type span {
+  margin-left: -355px;
+  animation: slidein 7s infinite;
+}
+
+@keyframes showup {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes slidein {
+  0% {
+    margin-left: -800px;
+  }
+  20% {
+    margin-left: -800px;
+  }
+  35% {
+    margin-left: 0px;
+  }
+  100% {
+    margin-left: 0px;
+  }
+}
+
+@keyframes reveal {
+  0% {
+    opacity: 0;
+    width: 0px;
+  }
+  20% {
+    opacity: 1;
+    width: 0px;
+  }
+  30% {
+    width: 355px;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    width: 355px;
+  }
+}
