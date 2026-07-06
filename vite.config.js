@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 const hasPath = (id, needle) => id.includes(needle)
 
 export default defineConfig({
+  base: '/page/pro', // 👈 à adapter selon ton hébergement (voir ci-dessous)
   build: {
     rollupOptions: {
       output: {
