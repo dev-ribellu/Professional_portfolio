@@ -1,0 +1,20 @@
+.text-type {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: pre-wrap;
+}
+
+.text-type__content {
+  min-height: 1em;
+}
+
+.text-type__cursor {
+  margin-left: 0.25rem;
+  display: inline-block;
+  opacity: 1;
+  color: inherit;
+}
+
+.text-type__cursor--hidden {
+  display: none;
+}

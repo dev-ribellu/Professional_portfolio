@@ -246,6 +246,8 @@ const DotGrid = ({
     }
 
     const onClick = e => {
+      if (!canvasRef.current) return
+
       const rect = canvasRef.current.getBoundingClientRect()
       const cx = e.clientX - rect.left
       const cy = e.clientY - rect.top

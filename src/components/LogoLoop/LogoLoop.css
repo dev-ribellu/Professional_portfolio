@@ -1,9 +1,10 @@
 .logoloop {
   position: relative;
   overflow: hidden;       
-  width: 100vw;            
+  width: 100%;            
   max-width: none;        
   box-sizing: border-box;
+  display: block;
   
   
 
@@ -80,6 +81,8 @@
 }
 
 .logoloop__node svg {
+  width: 1em;
+  height: 1em;
   color: #fff;
   fill: currentColor;
   stroke: none;

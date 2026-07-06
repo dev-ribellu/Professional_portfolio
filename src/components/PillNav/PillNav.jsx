@@ -222,6 +222,25 @@ const PillNav = ({
     ['--pill-text']: resolvedPillTextColor
   }
 
+  const handleAnchorClick = (href, e) => {
+    if (!href || !href.startsWith('#')) return
+    e?.preventDefault()
+    const id = href.replace(/^#/, '')
+    const el = document.getElementById(id)
+    const header = document.querySelector('.site-header')
+    const headerOffset = header?.offsetHeight || 0
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.pageYOffset - headerOffset
+      window.scrollTo({ top: y, behavior: 'smooth' })
+    } else {
+      // fallback to normal hash change
+      window.location.hash = href
+    }
+    // close mobile menu when clicking an anchor
+    setIsMobileMenuOpen(false)
+    onMobileMenuClick?.()
+  }
+
   return (
     <div className="pill-nav-container">
       <nav className={`pill-nav ${className}`} aria-label="Primary" style={cssVars}>
@@ -244,6 +263,7 @@ const PillNav = ({
             href={items?.[0]?.href || '#'}
             aria-label="Home"
             onMouseEnter={handleLogoEnter}
+            onClick={e => handleAnchorClick(items?.[0]?.href, e)}
             ref={el => {
               logoRef.current = el
             }}
@@ -287,6 +307,7 @@ const PillNav = ({
                     aria-label={item.ariaLabel || item.label}
                     onMouseEnter={() => handleEnter(i)}
                     onMouseLeave={() => handleLeave(i)}
+                    onClick={e => handleAnchorClick(item.href, e)}
                   >
                     <span
                       className="hover-circle"
